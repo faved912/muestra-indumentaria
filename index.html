@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NORTE URBANO — Indumentaria Urbana & Streetwear</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            black: '#0f0f10',
+                            charcoal: '#1c1c1f',
+                            muted: '#71717a',
+                            surface: '#f8f8f9',
+                            whatsapp: '#25D366',
+                            whatsappDark: '#1ebe5d'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fafafa;
+            color: #0f0f10;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Animación sutil para botón flotante de WhatsApp */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            70% { transform: scale(1.25); opacity: 0; }
+            100% { transform: scale(1.25); opacity: 0; }
+        }
+        .whatsapp-pulse::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background-color: #25D366;
+            z-index: -1;
+            animation: pulse-ring 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-black selection:text-white">
+
+    <!-- Notificación Toast Global -->
+    <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Barra Superior Informativa -->
+    <div class="bg-brand-black text-white text-xs py-2 px-4 text-center font-medium tracking-wide">
+        ENVÍOS A TODO EL PAÍS • 10% OFF ABONANDO POR TRANSFERENCIA • RETIRO SIN CARGO EN CABA
+    </div>
+
+    <!-- Header Principal -->
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-zinc-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- Logo / Nombre de Marca -->
+            <a href="#" onclick="filterCategory('Todas'); return false;" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-brand-black text-white flex items-center justify-center font-display font-extrabold text-lg tracking-tighter group-hover:scale-105 transition-transform">
+                    NU.
+                </div>
+                <div>
+                    <span id="header-store-name" class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-brand-black block leading-none">
+                        NORTE URBANO
+                    </span>
+                    <span class="text-[10px] uppercase tracking-widest text-zinc-400 font-semibold">Streetwear AR</span>
+                </div>
+            </a>
+
+            <!-- Navegación Desktop por Categorías -->
+            <nav id="desktop-nav" class="hidden md:flex items-center gap-1 bg-zinc-100/80 p-1 rounded-full border border-zinc-200/60">
+                <!-- Se puebla dinámicamente -->
+            </nav>
+
+            <!-- Acciones Derecha -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Botón Carrito -->
+                <button onclick="toggleCart(true)" class="relative inline-flex items-center gap-2 bg-brand-black hover:bg-zinc-800 text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition-all shadow-sm active:scale-95">
+                    <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Carrito</span>
+                    <span id="cart-badge" class="bg-emerald-500 text-black font-extrabold text-xs px-2 py-0.5 rounded-full min-w-[22px] text-center">
+                        0
+                    </span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Navegación Móvil Horizontal por Categorías -->
+        <div class="md:hidden border-t border-zinc-100 bg-white overflow-x-auto">
+            <div id="mobile-nav" class="flex items-center gap-2 px-4 py-2.5 whitespace-nowrap">
+                <!-- Se puebla dinámicamente -->
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner Compacto y Moderno -->
+    <section id="hero-section" class="bg-white border-b border-zinc-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+            <div class="relative rounded-3xl overflow-hidden bg-brand-black text-white p-6 sm:p-10 lg:p-12 shadow-xl">
+                <div class="absolute inset-0 opacity-35">
+                    <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1600&q=80"
+                         alt="Colección Streetwear"
+                         onerror="this.src='https://placehold.co/1600x600/111111/ffffff?text=NEW+DROP+2026'"
+                         class="w-full h-full object-cover object-center">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent"></div>
+                
+                <div class="relative z-10 max-w-xl space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-semibold tracking-wider uppercase text-emerald-400">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Drop Urbano Disponible
+                    </div>
+                    <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.1]">
+                        Cortes Oversize & Algodón Pesado.
+                    </h1>
+                    <p class="text-zinc-300 text-sm sm:text-base leading-relaxed">
+                        Elegí tus prendas, armá tu carrito y enviá tu pedido directo por WhatsApp con comprobante al instante.
+                    </p>
+                    <div class="pt-2 flex flex-wrap gap-3">
+                        <a href="#catalogo" class="inline-flex items-center gap-2 bg-white text-black hover:bg-zinc-100 font-bold text-sm px-5 py-3 rounded-xl transition-transform active:scale-95">
+                            Ver Colección
+                            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                        </a>
+                        <button onclick="contactSellerDirect()" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/20 font-semibold text-sm px-5 py-3 rounded-xl transition-colors">
+                            Consultar Talles
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA AMPLIADA DE PÁGINA COMPLETA DEL PRODUCTO (PRODUCT DETAIL PAGE)  -->
+    <!-- ===================================================================== -->
+    <section id="product-detail-page" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+        <!-- Barra Superior de Navegación y Breadcrumb -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-zinc-200/80">
+            <button type="button" id="pdp-back-btn" onclick="closeProductPage()"
+                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-zinc-100 border border-zinc-200 text-zinc-900 text-xs sm:text-sm font-bold shadow-2xs transition-all active:scale-95">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                <span>← Volver al catálogo</span>
+            </button>
+
+            <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-zinc-500">
+                <button type="button" onclick="closeProductPage()" class="hover:text-black font-medium">Inicio</button>
+                <span>/</span>
+                <button type="button" id="pdp-breadcrumb-cat" class="hover:text-black font-medium">Categoría</button>
+                <span>/</span>
+                <span id="pdp-breadcrumb-name" class="text-zinc-900 font-bold truncate max-w-[160px] sm:max-w-xs">Producto</span>
+            </nav>
+        </div>
+
+        <!-- Grid Principal 2 Columnas: Galería Multi-Imagen + Datos Completos -->
+        <div class="bg-white rounded-3xl border border-zinc-200/80 shadow-sm overflow-hidden p-4 sm:p-8 lg:p-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                
+                <!-- Columna Izquierda (7 cols): Galería Interactiva de Múltiples Imágenes -->
+                <div class="lg:col-span-7 space-y-4 select-none">
+                    <div id="pdp-carousel-viewport" class="relative aspect-[4/5] w-full max-w-xl mx-auto rounded-2xl overflow-hidden bg-zinc-100 border border-zinc-200/60 touch-pan-y cursor-grab active:cursor-grabbing">
+                        <div id="pdp-carousel-track" class="flex h-full transition-transform duration-300 ease-out">
+                            <!-- Slides dinámicos -->
+                        </div>
+
+                        <!-- Flechas Izquierda / Derecha -->
+                        <button type="button" id="pdp-prev-btn" onclick="movePdpSlide(-1)" aria-label="Imagen anterior"
+                                class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/95 hover:bg-white text-black shadow-md flex items-center justify-center transition-transform hover:scale-105 active:scale-95">
+                            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                        </button>
+                        <button type="button" id="pdp-next-btn" onclick="movePdpSlide(1)" aria-label="Imagen siguiente"
+                                class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/95 hover:bg-white text-black shadow-md flex items-center justify-center transition-transform hover:scale-105 active:scale-95">
+                            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                        </button>
+
+                        <!-- Indicador Numérico (ej. 1 / 3) -->
+                        <div id="pdp-slide-counter" class="absolute bottom-3.5 right-3.5 px-3 py-1 rounded-full bg-black/75 text-white text-xs font-bold backdrop-blur-xs tracking-wide">
+                            1 / 1
+                        </div>
+                    </div>
+
+                    <!-- Fila de Miniaturas Clicables -->
+                    <div id="pdp-thumbnails" class="flex items-center justify-center gap-3 overflow-x-auto py-1 max-w-xl mx-auto">
+                        <!-- Miniaturas dinámicas -->
+                    </div>
+                </div>
+
+                <!-- Columna Derecha (5 cols): Datos Completos, Talles, Cantidad y Acciones -->
+                <div class="lg:col-span-5 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <!-- Badges Categoría y Stock -->
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="pdp-category" class="px-3 py-1 rounded-lg bg-zinc-100 text-xs font-extrabold uppercase tracking-wider text-zinc-800">
+                                Categoría
+                            </span>
+                            <span id="pdp-stock-badge" class="px-3 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">
+                                Stock disponible: 10
+                            </span>
+                        </div>
+
+                        <!-- Nombre Completo y Precio -->
+                        <div>
+                            <h1 id="pdp-title" class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-zinc-900 tracking-tight leading-tight">
+                                Nombre de la Prenda
+                            </h1>
+                            <div class="mt-3 flex items-baseline gap-3">
+                                <span id="pdp-price" class="font-display font-extrabold text-3xl text-brand-black">
+                                    $0
+                                </span>
+                                <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md">
+                                    10% OFF Transferencia
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Descripción del Producto -->
+                        <div class="pt-2 border-t border-zinc-100">
+                            <p id="pdp-description" class="text-sm text-zinc-600 leading-relaxed">
+                                Descripción detallada de la prenda.
+                            </p>
+                        </div>
+
+                        <!-- Selector de Talles -->
+                        <div class="pt-4 border-t border-zinc-100">
+                            <div class="flex items-center justify-between mb-2.5">
+                                <span class="text-xs font-bold uppercase tracking-wider text-zinc-700">Seleccioná tu Talle:</span>
+                                <span id="pdp-selected-size-label" class="text-xs font-extrabold text-black">Talle M</span>
+                            </div>
+                            <div id="pdp-sizes-container" class="flex flex-wrap gap-2">
+                                <!-- Botones de talle dinámicos -->
+                            </div>
+                        </div>
+
+                        <!-- Selector de Cantidad -->
+                        <div class="pt-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-zinc-700 block mb-2">Cantidad:</span>
+                            <div class="inline-flex items-center border border-zinc-300 rounded-xl bg-zinc-50 p-1">
+                                <button type="button" onclick="adjustPdpQty(-1)" class="w-9 h-9 rounded-lg bg-white hover:bg-zinc-100 text-zinc-900 font-extrabold text-base flex items-center justify-center shadow-2xs transition-colors">
+                                    -
+                                </button>
+                                <span id="pdp-qty-value" class="w-12 text-center font-display font-extrabold text-base text-zinc-900">1</span>
+                                <button type="button" onclick="adjustPdpQty(1)" class="w-9 h-9 rounded-lg bg-white hover:bg-zinc-100 text-zinc-900 font-extrabold text-base flex items-center justify-center shadow-2xs transition-colors">
+                                    +
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botones Principales de Acción -->
+                    <div class="pt-4 border-t border-zinc-200/80 space-y-3">
+                        <button type="button" id="pdp-add-to-cart-btn"
+                                class="w-full py-4 px-6 bg-brand-black hover:bg-zinc-800 text-white font-extrabold text-sm rounded-2xl transition-all flex items-center justify-center gap-2.5 shadow-lg shadow-black/10 active:scale-[0.99]">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                            <span>Agregar al carrito</span>
+                        </button>
+
+                        <button type="button" id="pdp-whatsapp-consult-btn"
+                                class="w-full py-3.5 px-6 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 font-bold text-sm rounded-2xl transition-all flex items-center justify-center gap-2 active:scale-[0.99]">
+                            <i data-lucide="message-circle" class="w-4 h-4 text-emerald-600"></i>
+                            <span>Consultar por este producto en WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de Productos Relacionados -->
+        <div id="pdp-related-section" class="mt-14 space-y-6">
+            <div class="flex items-center justify-between border-b border-zinc-200 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-brand-black"></span>
+                    <h2 class="font-display font-extrabold text-xl sm:text-2xl text-zinc-900 tracking-tight">También te puede interesar</h2>
+                </div>
+                <button type="button" onclick="closeProductPage()" class="text-xs font-bold text-zinc-500 hover:text-black">
+                    Ver todo →
+                </button>
+            </div>
+
+            <div id="pdp-related-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Productos relacionados dinámicos -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenido Principal: Catálogo por Categorías -->
+    <main id="catalogo" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <!-- Barra de Filtros y Búsqueda -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+            <div>
+                <h2 id="current-category-title" class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-black">
+                    Todas las Prendas
+                </h2>
+                <p id="products-count-label" class="text-sm text-zinc-500 mt-0.5">Cargando catálogo...</p>
+            </div>
+
+            <div class="relative w-full sm:w-72">
+                <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input type="text" id="search-input" oninput="handleSearch(this.value)" placeholder="Buscar remera, buzo, gorra..."
+                       class="w-full pl-10 pr-4 py-2.5 bg-white border border-zinc-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-black/10 focus:border-black transition-all">
+            </div>
+        </div>
+
+        <!-- Estado de Carga -->
+        <div id="loading-state" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-white rounded-2xl p-4 border border-zinc-100 animate-pulse space-y-4">
+                <div class="aspect-[4/5] bg-zinc-200 rounded-xl"></div>
+                <div class="h-4 bg-zinc-200 rounded w-3/4"></div>
+                <div class="h-4 bg-zinc-200 rounded w-1/2"></div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-zinc-100 animate-pulse space-y-4 hidden sm:block">
+                <div class="aspect-[4/5] bg-zinc-200 rounded-xl"></div>
+                <div class="h-4 bg-zinc-200 rounded w-3/4"></div>
+                <div class="h-4 bg-zinc-200 rounded w-1/2"></div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-zinc-100 animate-pulse space-y-4 hidden lg:block">
+                <div class="aspect-[4/5] bg-zinc-200 rounded-xl"></div>
+                <div class="h-4 bg-zinc-200 rounded w-3/4"></div>
+                <div class="h-4 bg-zinc-200 rounded w-1/2"></div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-zinc-100 animate-pulse space-y-4 hidden lg:block">
+                <div class="aspect-[4/5] bg-zinc-200 rounded-xl"></div>
+                <div class="h-4 bg-zinc-200 rounded w-3/4"></div>
+                <div class="h-4 bg-zinc-200 rounded w-1/2"></div>
+            </div>
+        </div>
+
+        <!-- Contenedor de Secciones por Categoría -->
+        <div id="catalog-sections" class="space-y-14 hidden">
+            <!-- Se renderiza dinámicamente -->
+        </div>
+
+        <!-- Estado Vacío (si búsqueda no encuentra nada) -->
+        <div id="empty-search-state" class="hidden text-center py-16 bg-white rounded-3xl border border-zinc-200/70">
+            <div class="w-14 h-14 rounded-2xl bg-zinc-100 text-zinc-400 flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="shirt" class="w-7 h-7"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-zinc-900">No encontramos prendas con ese filtro</h3>
+            <p class="text-sm text-zinc-500 mt-1 mb-5">Probá con otra palabra clave o explorá todas las categorías.</p>
+            <button onclick="resetFilters()" class="px-5 py-2.5 bg-brand-black text-white rounded-xl text-sm font-semibold hover:bg-zinc-800 transition-colors">
+                Ver todo el catálogo
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer Minimalista -->
+    <footer class="bg-white border-t border-zinc-200 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-brand-black text-white flex items-center justify-center font-display font-extrabold text-sm">
+                    NU.
+                </div>
+                <span id="footer-store-name" class="font-display font-bold text-sm text-zinc-900">NORTE URBANO</span>
+                <span class="text-zinc-300">•</span>
+                <span class="text-xs text-zinc-500">Buenos Aires, Argentina</span>
+            </div>
+
+            <div class="flex items-center gap-6 text-xs text-zinc-500">
+                <a href="#catalogo" class="hover:text-black transition-colors font-medium">Catálogo</a>
+                <button onclick="contactSellerDirect()" class="hover:text-black transition-colors font-medium">Contacto WhatsApp</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE CIRCULAR DE WHATSAPP -->
+    <button onclick="contactSellerDirect()"
+            aria-label="Contactar al vendedor por WhatsApp"
+            title="Chatear por WhatsApp"
+            class="whatsapp-pulse fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-brand-whatsapp hover:bg-brand-whatsappDark text-white shadow-xl shadow-emerald-600/30 flex items-center justify-center transition-transform hover:scale-110 active:scale-95">
+        <!-- Ícono SVG Oficial de WhatsApp -->
+        <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+        </svg>
+    </button>
+
+    <!-- ===================================================================== -->
+    <!-- DRAWER LATERAL DEL CARRITO DE COMPRAS                                 -->
+    <!-- ===================================================================== -->
+    <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-40 hidden opacity-0 transition-opacity duration-300"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Header del Carrito -->
+        <div class="px-6 py-4 border-b border-zinc-200 flex items-center justify-between bg-white">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-brand-black"></i>
+                <h3 class="font-display font-extrabold text-lg">Tu Carrito</h3>
+                <span id="drawer-cart-count" class="text-xs font-bold bg-zinc-100 text-zinc-700 px-2 py-0.5 rounded-full">0 ítems</span>
+            </div>
+            <button onclick="toggleCart(false)" class="p-2 rounded-xl hover:bg-zinc-100 text-zinc-500 hover:text-black transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Cuerpo Scrolleable del Carrito -->
+        <div id="cart-body" class="flex-1 overflow-y-auto p-6">
+            <!-- Vista 1: Lista de Productos en el Carrito -->
+            <div id="cart-items-view" class="space-y-4">
+                <!-- Items dinámicos -->
+            </div>
+
+            <!-- Vista 2: Formulario de Checkout Rápido -->
+            <div id="cart-checkout-view" class="hidden space-y-5">
+                <button onclick="showCartStep('items')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-500 hover:text-black">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    Volver al carrito
+                </button>
+
+                <div>
+                    <h4 class="font-display font-bold text-lg text-zinc-900">Datos para tu Recibo</h4>
+                    <p class="text-xs text-zinc-500 mt-0.5">Completá estos datos para armar el comprobante y enviarlo al vendedor.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-1.5">Tu Nombre y Apellido *</label>
+                        <input type="text" id="checkout-name" placeholder="Ej: Lucas Fernández"
+                               class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-sm focus:outline-none focus:border-black">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-1.5">Método de Entrega</label>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="delivery-method" value="Retiro en local / punto de encuentro" checked onchange="toggleAddressField(false)" class="peer sr-only">
+                                <div class="p-3 rounded-xl border border-zinc-200 peer-checked:border-black peer-checked:bg-zinc-50 text-center transition-all">
+                                    <i data-lucide="store" class="w-4 h-4 mx-auto mb-1 text-zinc-700"></i>
+                                    <span class="block text-xs font-bold">Retiro</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="delivery-method" value="Envío a domicilio" onchange="toggleAddressField(true)" class="peer sr-only">
+                                <div class="p-3 rounded-xl border border-zinc-200 peer-checked:border-black peer-checked:bg-zinc-50 text-center transition-all">
+                                    <i data-lucide="truck" class="w-4 h-4 mx-auto mb-1 text-zinc-700"></i>
+                                    <span class="block text-xs font-bold">Envío</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="checkout-address-container" class="hidden">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-1.5">Dirección / Localidad</label>
+                        <input type="text" id="checkout-address" placeholder="Ej: Av. Rivadavia 4500, Caballito"
+                               class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-sm focus:outline-none focus:border-black">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-1.5">Forma de Pago</label>
+                        <select id="checkout-payment" class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-sm bg-white focus:outline-none focus:border-black">
+                            <option value="Transferencia Bancaria / Mercado Pago">Transferencia Bancaria / Mercado Pago</option>
+                            <option value="Efectivo al retirar / recibir">Efectivo al retirar / recibir</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vista 3: Recibo / Comprobante Generado -->
+            <div id="cart-receipt-view" class="hidden space-y-5">
+                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0">
+                        <i data-lucide="check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-emerald-900">¡Comprobante generado y stock reservado!</p>
+                        <p class="text-[11px] text-emerald-700">Tocá el botón verde abajo para enviárselo al vendedor.</p>
+                    </div>
+                </div>
+
+                <!-- Ticket Visual Estilo Comprobante -->
+                <div id="visual-receipt-card" class="bg-zinc-50 border-2 border-dashed border-zinc-300 rounded-2xl p-5 font-mono text-xs space-y-3 shadow-inner">
+                    <!-- Se llena dinámicamente con el recibo -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer del Carrito (Totales y Botones de Acción) -->
+        <div id="cart-footer" class="p-6 border-t border-zinc-200 bg-zinc-50/80 space-y-4">
+            <!-- Footer Estado 1: Subtotal y botón continuar -->
+            <div id="footer-step-items" class="space-y-3">
+                <div class="flex items-center justify-between text-sm">
+                    <span class="text-zinc-500 font-medium">Subtotal</span>
+                    <span id="cart-subtotal" class="font-display font-extrabold text-xl text-brand-black">$0</span>
+                </div>
+                <button id="btn-go-checkout" onclick="showCartStep('checkout')" class="w-full py-3.5 px-5 bg-brand-black hover:bg-zinc-800 text-white font-bold text-sm rounded-xl transition-all flex items-center justify-center gap-2 shadow-sm">
+                    <span>Finalizar Compra / Pedir por WhatsApp</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Footer Estado 2: Confirmar y generar recibo -->
+            <div id="footer-step-checkout" class="hidden space-y-2.5">
+                <button onclick="generateOrderAndReceipt()" class="w-full py-3.5 px-5 bg-brand-black hover:bg-zinc-800 text-white font-bold text-sm rounded-xl transition-all flex items-center justify-center gap-2 shadow-md">
+                    <i data-lucide="receipt" class="w-4 h-4"></i>
+                    <span>Generar Recibo de Compra</span>
+                </button>
+            </div>
+
+            <!-- Footer Estado 3: Enviar por WhatsApp -->
+            <div id="footer-step-receipt" class="hidden space-y-2.5">
+                <button id="btn-send-whatsapp-receipt" onclick="sendReceiptToWhatsApp()" class="w-full py-3.5 px-5 bg-brand-whatsapp hover:bg-brand-whatsappDark text-white font-extrabold text-sm rounded-xl transition-all flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/20">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    <span>Enviar Pedido por WhatsApp</span>
+                </button>
+                <div class="flex gap-2">
+                    <button onclick="copyReceiptText()" class="flex-1 py-2.5 px-3 bg-white border border-zinc-300 hover:bg-zinc-100 text-zinc-800 font-semibold text-xs rounded-xl transition-colors flex items-center justify-center gap-1.5">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                        Copiar Recibo
+                    </button>
+                    <button onclick="finishAndResetCart()" class="flex-1 py-2.5 px-3 bg-zinc-200 hover:bg-zinc-300 text-zinc-800 font-semibold text-xs rounded-xl transition-colors">
+                        Nueva Compra
+                    </button>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ===================================================================== -->
+    <!-- LÓGICA DE CATÁLOGO, CARRITO Y COMPROBANTE WHATSAPP — NORTE URBANO     -->
+    <!-- ===================================================================== -->
+    <script>
+        const CATEGORIES = ['Todas', 'Remeras Oversize', 'Buzos & Hoodies', 'Básicas', 'Accesorios'];
+
+        let state = {
+            products: [],
+            cart: [],
+            selectedCategory: 'Todas',
+            searchQuery: '',
+            selectedSizesByProduct: {},
+            settings: {
+                storeName: 'NORTE URBANO',
+                whatsappNumber: '5491123857834'
+            },
+            lastReceiptText: '',
+            // Estado de la Vista Ampliada de Página Completa (Product Detail Page)
+            activeProductPageId: null,
+            pdpSlideIndex: 0,
+            pdpQuantity: 1
+        };
+
+        // Catálogo oficial de NORTE URBANO
+        const INITIAL_PRODUCTS = [
+            {
+                id: 'prod-1',
+                name: 'Remera Oversize "TOKYO NIGHT" Wash',
+                category: 'Remeras Oversize',
+                price: 29500,
+                stock: 14,
+                sizes: ['S', 'M', 'L', 'XL'],
+                images: [
+                    'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&q=80'
+                ],
+                description: 'Algodón jersey pesado 24/1 con lavado acid wash y estampa trasera en serigrafía de alta densidad.'
+            },
+            {
+                id: 'prod-2',
+                name: 'Remera Boxy Fit "ESSENTIAL" Off-White',
+                category: 'Remeras Oversize',
+                price: 26900,
+                stock: 18,
+                sizes: ['S', 'M', 'L', 'XL'],
+                images: [
+                    'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=800&q=80'
+                ],
+                description: 'Corte cuadrado moderno (boxy), hombros caídos y cuello rib grueso de 3cm que no se deforma.'
+            },
+            {
+                id: 'prod-3',
+                name: 'Remera Gráfica "ARCHIVE 99"',
+                category: 'Remeras Oversize',
+                price: 31000,
+                stock: 8,
+                sizes: ['M', 'L', 'XL'],
+                images: [
+                    'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&q=80'
+                ],
+                description: 'Edición limitada. Tela 100% algodón peinado premium con caída estructurada.'
+            },
+            {
+                id: 'prod-4',
+                name: 'Hoodie Heavyweight "CARBON" 450gr',
+                category: 'Buzos & Hoodies',
+                price: 58900,
+                stock: 6,
+                sizes: ['M', 'L', 'XL'],
+                images: [
+                    'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?auto=format&fit=crop&w=800&q=80'
+                ],
+                description: 'Frisa invisible de alto gramaje, capucha doble forrada sin cordones y bolsillo canguro oculto.'
+            },
+            {
+                id: 'prod-5',
+                name: 'Buzo Crewneck "NORTE" Gris Melange',
+                category: 'Buzos & Hoodies',
+                price: 49500,
+                stock: 10,
+                sizes: ['S', 'M', 'L'],
+                images: [
+                    'https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?auto=format&fit=crop&w=800&q=80'
+                ],
+                description: 'Cuello redondo clásico con bordado minimalista en pecho. Ideal para media estación.'
+            },
+            {
+                id: 'prod-6',
+                name: 'Remera Básica Regular Fit Jet Black',
+                category: 'Básicas',
+                price: 18500,
+                stock: 25,
+                sizes: ['S', 'M', 'L', 'XL'],
+                images: [
+                    'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=800&q=80'
+                ],
+                description: 'El básico infaltable de todos los días. Algodón suave con calce cómodo y respirable.'
+            },
+            {
+                id: 'prod-7',
+                name: 'Remera Básica Blanca Pima Touch',
+                category: 'Básicas',
+                price: 18500,
+                stock: 20,
+                sizes: ['S', 'M', 'L', 'XL'],
+                images: [
+                    'https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=800&q=80'
+                ],
+                description: 'Terminación suave al tacto, costuras reforzadas en hombros y calce versátil.'
+            },
+            {
+                id: 'prod-8',
+                name: 'Gorra Dad Cap "NORTE" Bordada',
+                category: 'Accesorios',
+                price: 15900,
+                stock: 12,
+                sizes: ['Único'],
+                images: [
+                    'https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=800&q=80'
+                ],
+                description: 'Gabardina de algodón lavado con hebilla metálica regulable y bordado frontal en relieve.'
+            }
+        ];
+
+        function normalizeProductImages(prod) {
+            const imgs = Array.isArray(prod.images) && prod.images.length > 0
+                ? prod.images
+                : (prod.image ? [prod.image] : ['https://placehold.co/800x1000/18181b/ffffff?text=Prenda']);
+            return { ...prod, images: imgs, image: imgs[0] };
+        }
+
+        function loadProducts() {
+            state.products = INITIAL_PRODUCTS.map(normalizeProductImages);
+        }
+
+        // =====================================================================
+        // UTILIDADES UI Y NAVEGACIÓN
+        // =====================================================================
+        function formatARS(amount) {
+            return new Intl.NumberFormat('es-AR', {
+                style: 'currency',
+                currency: 'ARS',
+                maximumFractionDigits: 0
+            }).format(amount);
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgClass = type === 'error' ? 'bg-red-600 text-white' : 'bg-brand-black text-white';
+            const iconName = type === 'error' ? 'alert-circle' : 'check-circle-2';
+
+            toast.className = `${bgClass} px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs font-semibold transform transition-all duration-300 translate-x-4 opacity-0 pointer-events-auto border border-white/10`;
+            toast.innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4 shrink-0 text-emerald-400"></i><span>${message}</span>`;
+
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            requestAnimationFrame(() => toast.classList.remove('translate-x-4', 'opacity-0'));
+            setTimeout(() => {
+                toast.classList.add('translate-x-4', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function applyStoreSettingsToUI() {
+            document.getElementById('header-store-name').textContent = state.settings.storeName;
+            document.getElementById('footer-store-name').textContent = state.settings.storeName;
+            document.title = `${state.settings.storeName} — Indumentaria Urbana & Streetwear`;
+        }
+
+        function renderNavbars() {
+            const desktopNav = document.getElementById('desktop-nav');
+            const mobileNav = document.getElementById('mobile-nav');
+
+            desktopNav.innerHTML = CATEGORIES.map(cat => {
+                const isActive = state.selectedCategory === cat;
+                return `
+                    <button onclick="filterCategory('${cat}')"
+                            class="px-4 py-1.5 rounded-full text-xs font-bold transition-all ${
+                                isActive ? 'bg-brand-black text-white shadow-xs' : 'text-zinc-600 hover:text-black'
+                            }">
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+
+            mobileNav.innerHTML = CATEGORIES.map(cat => {
+                const isActive = state.selectedCategory === cat;
+                return `
+                    <button onclick="filterCategory('${cat}')"
+                            class="px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${
+                                isActive ? 'bg-brand-black text-white' : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200'
+                            }">
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function filterCategory(category) {
+            state.selectedCategory = category;
+            if (state.activeProductPageId) {
+                closeProductPage(false);
+            }
+            renderNavbars();
+            renderCatalog();
+        }
+
+        function handleSearch(query) {
+            state.searchQuery = query.trim().toLowerCase();
+            if (state.activeProductPageId) {
+                closeProductPage(false);
+            }
+            renderCatalog();
+        }
+
+        function resetFilters() {
+            state.selectedCategory = 'Todas';
+            state.searchQuery = '';
+            document.getElementById('search-input').value = '';
+            if (state.activeProductPageId) {
+                closeProductPage(false);
+            }
+            renderNavbars();
+            renderCatalog();
+        }
+
+        function selectProductSize(productId, size) {
+            state.selectedSizesByProduct[productId] = size;
+            renderCatalog();
+        }
+
+        // =====================================================================
+        // 3. RENDERIZADO DE CATÁLOGO Y TARJETAS CON INDICADOR DE GALERÍA
+        // =====================================================================
+        function renderCatalog() {
+            const loadingEl = document.getElementById('loading-state');
+            const sectionsContainer = document.getElementById('catalog-sections');
+            const emptyState = document.getElementById('empty-search-state');
+            const titleEl = document.getElementById('current-category-title');
+            const countEl = document.getElementById('products-count-label');
+
+            loadingEl.classList.add('hidden');
+
+            const filtered = state.products.filter(p => {
+                const matchCat = state.selectedCategory === 'Todas' || p.category === state.selectedCategory;
+                const matchSearch = !state.searchQuery ||
+                    p.name.toLowerCase().includes(state.searchQuery) ||
+                    (p.description && p.description.toLowerCase().includes(state.searchQuery)) ||
+                    p.category.toLowerCase().includes(state.searchQuery);
+                return matchCat && matchSearch;
+            });
+
+            titleEl.textContent = state.selectedCategory === 'Todas' ? 'Catálogo Completo' : state.selectedCategory;
+            countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'prenda disponible' : 'prendas disponibles'}`;
+
+            if (filtered.length === 0) {
+                sectionsContainer.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                lucide.createIcons();
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            sectionsContainer.classList.remove('hidden');
+
+            const categoriesToRender = state.selectedCategory === 'Todas'
+                ? CATEGORIES.filter(c => c !== 'Todas')
+                : [state.selectedCategory];
+
+            let html = '';
+            categoriesToRender.forEach(catName => {
+                const catProducts = filtered.filter(p => p.category === catName);
+                if (catProducts.length === 0) return;
+
+                html += `
+                    <section class="space-y-5">
+                        <div class="flex items-center justify-between border-b border-zinc-200 pb-3">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-brand-black"></span>
+                                <h3 class="font-display font-extrabold text-xl sm:text-2xl text-zinc-900 tracking-tight">${catName}</h3>
+                            </div>
+                            <span class="text-xs font-bold text-zinc-400 uppercase tracking-wider">${catProducts.length} ${catProducts.length === 1 ? 'modelo' : 'modelos'}</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                            ${catProducts.map(product => renderProductCard(product)).join('')}
+                        </div>
+                    </section>
+                `;
+            });
+
+            sectionsContainer.innerHTML = html;
+            lucide.createIcons();
+        }
+
+        function renderProductCard(product) {
+            const hasStock = Number(product.stock) > 0;
+            const sizes = Array.isArray(product.sizes) && product.sizes.length > 0 ? product.sizes : ['M', 'L'];
+            const selectedSize = state.selectedSizesByProduct[product.id] || sizes[0];
+            const images = Array.isArray(product.images) && product.images.length > 0 ? product.images : (product.image ? [product.image] : ['https://placehold.co/800x1000/18181b/ffffff?text=Prenda']);
+            const mainImg = images[0];
+            const fallbackImg = 'https://placehold.co/800x1000/18181b/ffffff?text=Prenda';
+
+            return `
+                <article data-product-card data-product-id="${product.id}" class="group bg-white rounded-2xl border border-zinc-200/80 overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col cursor-pointer">
+                    <!-- Imagen del Producto -->
+                    <div class="relative aspect-[4/5] bg-zinc-100 overflow-hidden">
+                        <img src="${mainImg || fallbackImg}"
+                             alt="${product.name}"
+                             onerror="this.src='${fallbackImg}'"
+                             class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ${!hasStock ? 'grayscale opacity-70' : ''}">
+                        
+                        <!-- Badge Categoría -->
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-white/90 backdrop-blur-xs text-[10px] font-extrabold uppercase tracking-wider text-zinc-800 shadow-xs pointer-events-none">
+                            ${product.category}
+                        </span>
+
+                        <!-- Badge Stock -->
+                        ${hasStock
+                            ? `<span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-emerald-500/95 text-white text-[10px] font-extrabold tracking-wide shadow-xs pointer-events-none">
+                                 Stock: ${product.stock}
+                               </span>`
+                            : `<span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-red-600 text-white text-[10px] font-extrabold uppercase tracking-wider shadow-xs pointer-events-none">
+                                 Sin Stock
+                               </span>`
+                        }
+
+                        <!-- Indicador de Múltiples Fotos -->
+                        ${images.length > 1
+                            ? `<div class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-xs text-white text-[10px] font-bold flex items-center gap-1.5 shadow-sm pointer-events-none">
+                                 <i data-lucide="layers" class="w-3 h-3"></i>
+                                 <span>1/${images.length} fotos</span>
+                               </div>`
+                            : `<div class="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity px-2.5 py-1 rounded-full bg-black/75 text-white text-[10px] font-bold flex items-center gap-1 pointer-events-none">
+                                 <i data-lucide="maximize-2" class="w-3 h-3"></i>
+                                 <span>Ver detalle</span>
+                               </div>`
+                        }
+                    </div>
+
+                    <!-- Detalles del Producto -->
+                    <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div class="space-y-1.5">
+                            <h4 class="font-display font-bold text-base text-zinc-900 leading-snug line-clamp-1 group-hover:underline" title="${product.name}">
+                                ${product.name}
+                            </h4>
+                            <p class="text-xs text-zinc-500 line-clamp-2 leading-relaxed">
+                                ${product.description || 'Indumentaria urbana de calidad premium.'}
+                            </p>
+                        </div>
+
+                        <div class="space-y-3.5 pt-2 border-t border-zinc-100">
+                            <!-- Selector de Talles -->
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block mb-1.5">Seleccioná Talle:</span>
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${sizes.map(sz => {
+                                        const isSelected = selectedSize === sz;
+                                        return `
+                                            <button type="button"
+                                                    data-card-action="size"
+                                                    data-size="${sz}"
+                                                    ${!hasStock ? 'disabled' : ''}
+                                                    class="min-w-[32px] h-8 px-2 rounded-lg text-xs font-bold border transition-all ${
+                                                        isSelected
+                                                        ? 'bg-brand-black text-white border-brand-black shadow-xs'
+                                                        : 'bg-white text-zinc-700 border-zinc-200 hover:border-zinc-400'
+                                                    } disabled:opacity-40 disabled:cursor-not-allowed">
+                                                ${sz}
+                                            </button>
+                                        `;
+                                    }).join('')}
+                                </div>
+                            </div>
+
+                            <!-- Precio y Botón Agregar -->
+                            <div class="flex items-center justify-between gap-2 pt-1">
+                                <div>
+                                    <span class="text-[10px] text-zinc-400 block font-medium">Precio</span>
+                                    <span class="font-display font-extrabold text-xl text-brand-black">
+                                        ${formatARS(product.price)}
+                                    </span>
+                                </div>
+
+                                <button type="button"
+                                        data-card-action="add"
+                                        ${!hasStock ? 'disabled' : ''}
+                                        class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold transition-all active:scale-95 ${
+                                            hasStock
+                                            ? 'bg-brand-black hover:bg-zinc-800 text-white shadow-sm'
+                                            : 'bg-zinc-200 text-zinc-400 cursor-not-allowed'
+                                        }">
+                                    <i data-lucide="plus" class="w-4 h-4"></i>
+                                    <span>${hasStock ? 'Agregar' : 'Agotado'}</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        // =====================================================================
+        // 4. VISTA AMPLIADA DE PÁGINA COMPLETA (PRODUCT DETAIL PAGE)
+        // =====================================================================
+        function initCatalogCardDelegation() {
+            const handleCardInteraction = (event) => {
+                const card = event.target.closest('[data-product-card]');
+                if (!card) return;
+
+                const productId = card.getAttribute('data-product-id');
+                if (!productId) return;
+
+                const actionBtn = event.target.closest('[data-card-action]');
+                if (actionBtn) {
+                    event.stopPropagation();
+                    const action = actionBtn.getAttribute('data-card-action');
+                    if (action === 'size') {
+                        const sz = actionBtn.getAttribute('data-size');
+                        if (sz) selectProductSize(productId, sz);
+                    } else if (action === 'add') {
+                        addToCart(productId);
+                    }
+                    return;
+                }
+
+                openProductPage(productId, true);
+            };
+
+            const catalogContainer = document.getElementById('catalog-sections');
+            const relatedContainer = document.getElementById('pdp-related-grid');
+            if (catalogContainer) catalogContainer.addEventListener('click', handleCardInteraction);
+            if (relatedContainer) relatedContainer.addEventListener('click', handleCardInteraction);
+        }
+
+        function openProductPage(productId, pushHistory = true) {
+            const product = state.products.find(p => String(p.id) === String(productId));
+            if (!product) return;
+
+            const normalized = normalizeProductImages(product);
+            state.activeProductPageId = normalized.id;
+            state.pdpSlideIndex = 0;
+            state.pdpQuantity = 1;
+
+            // Ocultar catálogo y hero; mostrar vista ampliada dedicada
+            const heroEl = document.getElementById('hero-section');
+            const catalogEl = document.getElementById('catalogo');
+            const pdpEl = document.getElementById('product-detail-page');
+            if (heroEl) heroEl.classList.add('hidden');
+            if (catalogEl) catalogEl.classList.add('hidden');
+            if (pdpEl) pdpEl.classList.remove('hidden');
+
+            // Actualizar URL hash sin recargar
+            if (pushHistory) {
+                try {
+                    history.pushState({ productId: normalized.id }, '', `#producto-${normalized.id}`);
+                } catch (e) {
+                    window.location.hash = `producto-${normalized.id}`;
+                }
+            }
+
+            // Breadcrumbs
+            const bcCat = document.getElementById('pdp-breadcrumb-cat');
+            bcCat.textContent = normalized.category;
+            bcCat.onclick = () => filterCategory(normalized.category);
+            document.getElementById('pdp-breadcrumb-name').textContent = normalized.name;
+
+            // Galería de múltiples imágenes
+            const imgs = normalized.images;
+            const fallbackImg = 'https://placehold.co/800x1000/18181b/ffffff?text=Prenda';
+            const track = document.getElementById('pdp-carousel-track');
+            track.style.transform = 'translateX(0%)';
+            track.innerHTML = imgs.map((src, idx) => `
+                <div class="w-full h-full shrink-0 bg-zinc-100">
+                    <img src="${src || fallbackImg}"
+                         alt="${normalized.name} - Vista ${idx + 1}"
+                         onerror="this.src='${fallbackImg}'"
+                         class="w-full h-full object-cover pointer-events-none">
+                </div>
+            `).join('');
+
+            // Flechas y miniaturas
+            const prevBtn = document.getElementById('pdp-prev-btn');
+            const nextBtn = document.getElementById('pdp-next-btn');
+            const thumbsContainer = document.getElementById('pdp-thumbnails');
+
+            if (imgs.length > 1) {
+                prevBtn.classList.remove('hidden');
+                nextBtn.classList.remove('hidden');
+                thumbsContainer.classList.remove('hidden');
+                thumbsContainer.innerHTML = imgs.map((src, idx) => `
+                    <button type="button" onclick="goToPdpSlide(${idx})"
+                            class="pdp-thumb-btn w-16 h-20 rounded-xl overflow-hidden border-2 transition-all shrink-0 ${idx === 0 ? 'border-black scale-105 shadow-xs' : 'border-transparent opacity-60 hover:opacity-100'}">
+                        <img src="${src || fallbackImg}" onerror="this.src='${fallbackImg}'" class="w-full h-full object-cover" alt="Vista ${idx + 1}">
+                    </button>
+                `).join('');
+            } else {
+                prevBtn.classList.add('hidden');
+                nextBtn.classList.add('hidden');
+                thumbsContainer.classList.add('hidden');
+                thumbsContainer.innerHTML = '';
+            }
+
+            updatePdpCarouselUI();
+
+            // Datos del producto
+            document.getElementById('pdp-category').textContent = normalized.category;
+            document.getElementById('pdp-title').textContent = normalized.name;
+            document.getElementById('pdp-price').textContent = formatARS(normalized.price);
+            document.getElementById('pdp-description').textContent = normalized.description || 'Indumentaria urbana de calidad premium.';
+            document.getElementById('pdp-qty-value').textContent = '1';
+
+            const stockBadge = document.getElementById('pdp-stock-badge');
+            const hasStock = Number(normalized.stock) > 0;
+            if (hasStock) {
+                stockBadge.className = 'px-3 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold';
+                stockBadge.textContent = `Stock disponible: ${normalized.stock}`;
+            } else {
+                stockBadge.className = 'px-3 py-1 rounded-lg bg-red-100 text-red-700 text-xs font-extrabold uppercase';
+                stockBadge.textContent = 'Sin Stock';
+            }
+
+            // Talles
+            renderPdpSizes(normalized);
+
+            // Botones de acción
+            const addBtn = document.getElementById('pdp-add-to-cart-btn');
+            addBtn.disabled = !hasStock;
+            addBtn.className = hasStock
+                ? 'w-full py-4 px-6 bg-brand-black hover:bg-zinc-800 text-white font-extrabold text-sm rounded-2xl transition-all flex items-center justify-center gap-2.5 shadow-lg shadow-black/10 active:scale-[0.99]'
+                : 'w-full py-4 px-6 bg-zinc-200 text-zinc-400 font-extrabold text-sm rounded-2xl cursor-not-allowed flex items-center justify-center gap-2.5';
+            addBtn.innerHTML = `<i data-lucide="shopping-bag" class="w-5 h-5"></i><span>${hasStock ? 'Agregar al carrito' : 'Producto Agotado'}</span>`;
+            addBtn.onclick = () => {
+                if (!hasStock) return;
+                const qty = state.pdpQuantity || 1;
+                for (let i = 0; i < qty; i++) {
+                    addToCart(normalized.id);
+                }
+            };
+
+            const waBtn = document.getElementById('pdp-whatsapp-consult-btn');
+            waBtn.onclick = () => {
+                const sz = state.selectedSizesByProduct[normalized.id] || (normalized.sizes && normalized.sizes[0]) || 'M';
+                const cleanPhone = (state.settings.whatsappNumber || '').replace(/\D/g, '');
+                const text = encodeURIComponent(`Hola ${state.settings.storeName}! 👋 Quería consultar por la prenda *${normalized.name}* (Talle ${sz}).`);
+                window.open(`https://wa.me/${cleanPhone}?text=${text}`, '_blank', 'noopener,noreferrer');
+            };
+
+            // Productos relacionados
+            renderPdpRelated(normalized);
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        function closeProductPage(pushHistory = true) {
+            state.activeProductPageId = null;
+            const heroEl = document.getElementById('hero-section');
+            const catalogEl = document.getElementById('catalogo');
+            const pdpEl = document.getElementById('product-detail-page');
+            if (pdpEl) pdpEl.classList.add('hidden');
+            if (heroEl) heroEl.classList.remove('hidden');
+            if (catalogEl) catalogEl.classList.remove('hidden');
+
+            if (pushHistory && window.location.hash.startsWith('#producto-')) {
+                try {
+                    history.pushState(null, '', window.location.pathname + window.location.search);
+                } catch (e) {
+                    window.location.hash = '';
+                }
+            }
+            lucide.createIcons();
+        }
+
+        function renderPdpSizes(product) {
+            const container = document.getElementById('pdp-sizes-container');
+            const label = document.getElementById('pdp-selected-size-label');
+            const sizes = Array.isArray(product.sizes) && product.sizes.length > 0 ? product.sizes : ['M', 'L'];
+            const currentSize = state.selectedSizesByProduct[product.id] || sizes[0];
+            state.selectedSizesByProduct[product.id] = currentSize;
+            const hasStock = Number(product.stock) > 0;
+
+            if (label) label.textContent = `Talle ${currentSize}`;
+            if (!container) return;
+
+            container.innerHTML = sizes.map(sz => {
+                const isSelected = currentSize === sz;
+                return `
+                    <button type="button"
+                            ${!hasStock ? 'disabled' : ''}
+                            onclick="selectPdpSize('${product.id}', '${sz}')"
+                            class="min-w-[44px] h-11 px-3.5 rounded-xl text-xs font-extrabold border-2 transition-all ${
+                                isSelected
+                                ? 'bg-brand-black text-white border-brand-black shadow-sm'
+                                : 'bg-white text-zinc-800 border-zinc-200 hover:border-zinc-400'
+                            } disabled:opacity-40 disabled:cursor-not-allowed">
+                        ${sz}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectPdpSize(productId, size) {
+            state.selectedSizesByProduct[productId] = size;
+            const product = state.products.find(p => String(p.id) === String(productId));
+            if (product) renderPdpSizes(product);
+            renderCatalog();
+        }
+
+        function adjustPdpQty(delta) {
+            const product = state.products.find(p => String(p.id) === String(state.activeProductPageId));
+            const maxStock = product ? Math.max(1, Number(product.stock)) : 1;
+            const nextQty = Math.min(maxStock, Math.max(1, (state.pdpQuantity || 1) + delta));
+            state.pdpQuantity = nextQty;
+            const qtyEl = document.getElementById('pdp-qty-value');
+            if (qtyEl) qtyEl.textContent = String(nextQty);
+        }
+
+        function movePdpSlide(step) {
+            const product = state.products.find(p => String(p.id) === String(state.activeProductPageId));
+            if (!product) return;
+            const total = normalizeProductImages(product).images.length;
+            if (total <= 1) return;
+            state.pdpSlideIndex = (state.pdpSlideIndex + step + total) % total;
+            updatePdpCarouselUI();
+        }
+
+        function goToPdpSlide(index) {
+            state.pdpSlideIndex = index;
+            updatePdpCarouselUI();
+        }
+
+        function updatePdpCarouselUI() {
+            const product = state.products.find(p => String(p.id) === String(state.activeProductPageId));
+            if (!product) return;
+            const total = normalizeProductImages(product).images.length;
+            const track = document.getElementById('pdp-carousel-track');
+            const counter = document.getElementById('pdp-slide-counter');
+            if (track) track.style.transform = `translateX(-${state.pdpSlideIndex * 100}%)`;
+            if (counter) counter.textContent = `${state.pdpSlideIndex + 1} / ${total}`;
+
+            document.querySelectorAll('.pdp-thumb-btn').forEach((btn, idx) => {
+                if (idx === state.pdpSlideIndex) {
+                    btn.className = 'pdp-thumb-btn w-16 h-20 rounded-xl overflow-hidden border-2 border-black scale-105 shadow-xs transition-all shrink-0';
+                } else {
+                    btn.className = 'pdp-thumb-btn w-16 h-20 rounded-xl overflow-hidden border-2 border-transparent opacity-60 hover:opacity-100 transition-all shrink-0';
+                }
+            });
+        }
+
+        function initPdpSwipeGestures() {
+            const viewport = document.getElementById('pdp-carousel-viewport');
+            if (!viewport) return;
+
+            let startX = 0;
+            let isDragging = false;
+
+            viewport.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) {
+                    startX = e.touches[0].clientX;
+                    isDragging = true;
+                }
+            }, { passive: true });
+
+            viewport.addEventListener('touchend', (e) => {
+                if (!isDragging) return;
+                isDragging = false;
+                const endX = e.changedTouches[0].clientX;
+                const diff = startX - endX;
+                if (Math.abs(diff) > 40) {
+                    movePdpSlide(diff > 0 ? 1 : -1);
+                }
+            }, { passive: true });
+
+            viewport.addEventListener('mousedown', (e) => {
+                startX = e.clientX;
+                isDragging = true;
+            });
+
+            window.addEventListener('mouseup', (e) => {
+                if (!isDragging) return;
+                isDragging = false;
+                const diff = startX - e.clientX;
+                if (Math.abs(diff) > 50) {
+                    movePdpSlide(diff > 0 ? 1 : -1);
+                }
+            });
+        }
+
+        function renderPdpRelated(currentProduct) {
+            const relatedSection = document.getElementById('pdp-related-section');
+            const relatedGrid = document.getElementById('pdp-related-grid');
+            if (!relatedSection || !relatedGrid) return;
+
+            let related = state.products.filter(p => p.id !== currentProduct.id && p.category === currentProduct.category);
+            if (related.length < 4) {
+                const others = state.products.filter(p => p.id !== currentProduct.id && p.category !== currentProduct.category);
+                related = [...related, ...others];
+            }
+            related = related.slice(0, 4);
+
+            if (related.length === 0) {
+                relatedSection.classList.add('hidden');
+                return;
+            }
+
+            relatedSection.classList.remove('hidden');
+            relatedGrid.innerHTML = related.map(p => renderProductCard(p)).join('');
+        }
+
+        // =====================================================================
+        // 5. CARRITO DE COMPRAS Y GENERACIÓN DE RECIBO PARA WHATSAPP
+        // =====================================================================
+        function addToCart(productId) {
+            const product = state.products.find(p => String(p.id) === String(productId));
+            if (!product || Number(product.stock) <= 0) {
+                showToast('Este producto no tiene stock disponible.', 'error');
+                return;
+            }
+
+            const sizes = Array.isArray(product.sizes) && product.sizes.length > 0 ? product.sizes : ['M'];
+            const selectedSize = state.selectedSizesByProduct[product.id] || sizes[0];
+
+            const totalInCartForProduct = state.cart
+                .filter(item => item.productId === product.id)
+                .reduce((sum, item) => sum + item.quantity, 0);
+
+            if (totalInCartForProduct >= Number(product.stock)) {
+                showToast(`Alcanzaste el stock máximo disponible (${product.stock} u.).`, 'error');
+                return;
+            }
+
+            const existingItem = state.cart.find(item => item.productId === product.id && item.size === selectedSize);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                const norm = normalizeProductImages(product);
+                state.cart.push({
+                    productId: product.id,
+                    name: product.name,
+                    price: Number(product.price),
+                    size: selectedSize,
+                    image: norm.images[0],
+                    quantity: 1
+                });
+            }
+
+            updateCartUI();
+            showToast(`Agregado: ${product.name} (Talle ${selectedSize})`);
+        }
+
+        function updateCartItemQty(index, delta) {
+            const item = state.cart[index];
+            if (!item) return;
+
+            const product = state.products.find(p => p.id === item.productId);
+            const maxStock = product ? Number(product.stock) : 99;
+
+            if (delta > 0) {
+                const totalForProduct = state.cart
+                    .filter(i => i.productId === item.productId)
+                    .reduce((sum, i) => sum + i.quantity, 0);
+                if (totalForProduct >= maxStock) {
+                    showToast(`Stock máximo alcanzado (${maxStock} unidades).`, 'error');
+                    return;
+                }
+                item.quantity += 1;
+            } else {
+                item.quantity -= 1;
+                if (item.quantity <= 0) {
+                    state.cart.splice(index, 1);
+                }
+            }
+
+            updateCartUI();
+        }
+
+        function removeCartItem(index) {
+            state.cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalItems = state.cart.reduce((sum, item) => sum + item.quantity, 0);
+            const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+            document.getElementById('cart-badge').textContent = String(totalItems);
+            document.getElementById('drawer-cart-count').textContent = `${totalItems} ${totalItems === 1 ? 'ítem' : 'ítems'}`;
+            document.getElementById('cart-subtotal').textContent = formatARS(subtotal);
+
+            const itemsContainer = document.getElementById('cart-items-view');
+            const goCheckoutBtn = document.getElementById('btn-go-checkout');
+
+            if (state.cart.length === 0) {
+                itemsContainer.innerHTML = `
+                    <div class="text-center py-14 space-y-3">
+                        <div class="w-14 h-14 rounded-2xl bg-zinc-100 text-zinc-400 flex items-center justify-center mx-auto">
+                            <i data-lucide="shopping-bag" class="w-7 h-7"></i>
+                        </div>
+                        <p class="font-display font-bold text-base text-zinc-900">Tu carrito está vacío</p>
+                        <p class="text-xs text-zinc-500 max-w-xs mx-auto">Explorá el catálogo y sumá tus prendas favoritas para generar tu comprobante de pedido.</p>
+                    </div>
+                `;
+                if (goCheckoutBtn) {
+                    goCheckoutBtn.disabled = true;
+                    goCheckoutBtn.classList.add('opacity-40', 'cursor-not-allowed');
+                }
+            } else {
+                if (goCheckoutBtn) {
+                    goCheckoutBtn.disabled = false;
+                    goCheckoutBtn.classList.remove('opacity-40', 'cursor-not-allowed');
+                }
+                const fallbackImg = 'https://placehold.co/200x250/18181b/ffffff?text=Item';
+                itemsContainer.innerHTML = state.cart.map((item, idx) => `
+                    <div class="flex gap-3.5 p-3 rounded-2xl border border-zinc-200/80 bg-white">
+                        <img src="${item.image || fallbackImg}" onerror="this.src='${fallbackImg}'" alt="${item.name}" class="w-16 h-20 rounded-xl object-cover bg-zinc-100 shrink-0">
+                        <div class="flex-1 min-w-0 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-start justify-between gap-2">
+                                    <h5 class="font-display font-bold text-xs text-zinc-900 line-clamp-1">${item.name}</h5>
+                                    <button onclick="removeCartItem(${idx})" class="text-zinc-400 hover:text-red-600 p-0.5" title="Quitar">
+                                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                </div>
+                                <span class="inline-block mt-1 px-2 py-0.5 rounded bg-zinc-100 text-[10px] font-bold text-zinc-700">Talle: ${item.size}</span>
+                            </div>
+
+                            <div class="flex items-center justify-between mt-2">
+                                <span class="font-display font-extrabold text-sm text-brand-black">${formatARS(item.price * item.quantity)}</span>
+                                <div class="inline-flex items-center border border-zinc-200 rounded-lg bg-zinc-50">
+                                    <button onclick="updateCartItemQty(${idx}, -1)" class="w-7 h-7 flex items-center justify-center text-xs font-bold hover:bg-zinc-200 rounded-l-lg">-</button>
+                                    <span class="px-2.5 text-xs font-extrabold">${item.quantity}</span>
+                                    <button onclick="updateCartItemQty(${idx}, 1)" class="w-7 h-7 flex items-center justify-center text-xs font-bold hover:bg-zinc-200 rounded-r-lg">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            lucide.createIcons();
+        }
+
+        function toggleCart(open) {
+            const overlay = document.getElementById('cart-overlay');
+            const drawer = document.getElementById('cart-drawer');
+            if (open) {
+                showCartStep('items');
+                overlay.classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    overlay.classList.remove('opacity-0');
+                    drawer.classList.remove('translate-x-full');
+                });
+            } else {
+                overlay.classList.add('opacity-0');
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
+        function showCartStep(step) {
+            const views = {
+                items: document.getElementById('cart-items-view'),
+                checkout: document.getElementById('cart-checkout-view'),
+                receipt: document.getElementById('cart-receipt-view')
+            };
+            const footers = {
+                items: document.getElementById('footer-step-items'),
+                checkout: document.getElementById('footer-step-checkout'),
+                receipt: document.getElementById('footer-step-receipt')
+            };
+
+            Object.keys(views).forEach(k => {
+                if (views[k]) views[k].classList.toggle('hidden', k !== step);
+                if (footers[k]) footers[k].classList.toggle('hidden', k !== step);
+            });
+            lucide.createIcons();
+        }
+
+        function toggleAddressField(show) {
+            const el = document.getElementById('checkout-address-container');
+            if (el) el.classList.toggle('hidden', !show);
+        }
+
+        async function generateOrderAndReceipt() {
+            const customerName = document.getElementById('checkout-name').value.trim();
+            if (!customerName) {
+                showToast('Por favor ingresá tu nombre y apellido.', 'error');
+                document.getElementById('checkout-name').focus();
+                return;
+            }
+
+            if (state.cart.length === 0) {
+                showToast('Tu carrito está vacío.', 'error');
+                return;
+            }
+
+            const deliveryRadio = document.querySelector('input[name="delivery-method"]:checked');
+            const deliveryMethod = deliveryRadio ? deliveryRadio.value : 'Retiro en local';
+            const address = document.getElementById('checkout-address').value.trim();
+            const paymentMethod = document.getElementById('checkout-payment').value;
+
+            const orderNumber = 'ORD-' + Math.floor(1000 + Math.random() * 9000);
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('es-AR') + ' ' + now.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
+            const totalAmount = state.cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+            // Descontar stock en la sesión actual
+            state.cart.forEach(cartItem => {
+                const prod = state.products.find(p => p.id === cartItem.productId);
+                if (prod) {
+                    prod.stock = Math.max(0, Number(prod.stock) - cartItem.quantity);
+                }
+            });
+            renderCatalog();
+
+            const itemsLines = state.cart.map(item =>
+                `• ${item.quantity}x ${item.name} [Talle ${item.size}] — ${formatARS(item.price * item.quantity)}`
+            ).join('\n');
+
+            const receiptPlain = [
+                `🧾 *COMPROBANTE DE PEDIDO — ${state.settings.storeName}*`,
+                `Orden: *#${orderNumber}*`,
+                `Fecha: ${dateStr}`,
+                `--------------------------------`,
+                `👤 *Cliente:* ${customerName}`,
+                `📦 *Entrega:* ${deliveryMethod}${address ? ` (${address})` : ''}`,
+                `💳 *Pago:* ${paymentMethod}`,
+                `--------------------------------`,
+                `*DETALLE DE PRENDAS:*`,
+                itemsLines,
+                `--------------------------------`,
+                `💰 *TOTAL A ABONAR: ${formatARS(totalAmount)}*`,
+                ``,
+                `¡Hola! Te envío mi recibo para coordinar el pedido.`
+            ].join('\n');
+
+            state.lastReceiptText = receiptPlain;
+
+            const visualCard = document.getElementById('visual-receipt-card');
+            visualCard.innerHTML = `
+                <div class="text-center border-b border-dashed border-zinc-300 pb-3">
+                    <p class="font-extrabold text-sm text-zinc-900">${state.settings.storeName}</p>
+                    <p class="text-[11px] text-zinc-500">COMPROBANTE #${orderNumber}</p>
+                    <p class="text-[10px] text-zinc-400">${dateStr}</p>
+                </div>
+                <div class="space-y-1 text-[11px] text-zinc-700 border-b border-dashed border-zinc-300 pb-3">
+                    <p><b>Cliente:</b> ${customerName}</p>
+                    <p><b>Entrega:</b> ${deliveryMethod}${address ? ` — ${address}` : ''}</p>
+                    <p><b>Pago:</b> ${paymentMethod}</p>
+                </div>
+                <div class="space-y-1.5 text-[11px] text-zinc-800 border-b border-dashed border-zinc-300 pb-3">
+                    ${state.cart.map(item => `
+                        <div class="flex justify-between gap-2">
+                            <span>${item.quantity}x ${item.name} (${item.size})</span>
+                            <span class="font-bold shrink-0">${formatARS(item.price * item.quantity)}</span>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="flex justify-between items-center pt-1 text-sm font-extrabold text-zinc-900">
+                    <span>TOTAL</span>
+                    <span>${formatARS(totalAmount)}</span>
+                </div>
+            `;
+
+            showCartStep('receipt');
+        }
+
+        function sendReceiptToWhatsApp() {
+            const cleanPhone = (state.settings.whatsappNumber || '').replace(/\D/g, '');
+            const encoded = encodeURIComponent(state.lastReceiptText);
+            window.open(`https://wa.me/${cleanPhone}?text=${encoded}`, '_blank', 'noopener,noreferrer');
+        }
+
+        function copyReceiptText() {
+            if (!state.lastReceiptText) return;
+            navigator.clipboard.writeText(state.lastReceiptText)
+                .then(() => showToast('Recibo copiado al portapapeles.'))
+                .catch(() => showToast('No se pudo copiar automáticamente.', 'error'));
+        }
+
+        function finishAndResetCart() {
+            state.cart = [];
+            state.lastReceiptText = '';
+            document.getElementById('checkout-name').value = '';
+            document.getElementById('checkout-address').value = '';
+            updateCartUI();
+            showCartStep('items');
+            toggleCart(false);
+        }
+
+        function contactSellerDirect() {
+            const cleanPhone = (state.settings.whatsappNumber || '').replace(/\D/g, '');
+            const text = encodeURIComponent(`Hola ${state.settings.storeName}! 👋 Vengo desde la tienda online y quería hacerles una consulta.`);
+            window.open(`https://wa.me/${cleanPhone}?text=${text}`, '_blank', 'noopener,noreferrer');
+        }
+
+        // =====================================================================
+        // INICIALIZACIÓN DE LA APLICACIÓN
+        // =====================================================================
+        window.addEventListener('popstate', () => {
+            const hash = window.location.hash || '';
+            if (hash.startsWith('#producto-')) {
+                const prodId = hash.replace('#producto-', '');
+                openProductPage(prodId, false);
+            } else if (state.activeProductPageId) {
+                closeProductPage(false);
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProducts();
+            applyStoreSettingsToUI();
+            renderNavbars();
+            renderCatalog();
+            updateCartUI();
+            initCatalogCardDelegation();
+            initPdpSwipeGestures();
+            lucide.createIcons();
+
+            const initialHash = window.location.hash || '';
+            if (initialHash.startsWith('#producto-')) {
+                const prodId = initialHash.replace('#producto-', '');
+                openProductPage(prodId, false);
+            }
+        });
+    </script>
+</body>
+</html>
